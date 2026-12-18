@@ -1,5 +1,7 @@
 name: Go
 
+on: workflow_dispatch
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,3 +19,12 @@ jobs:
 
       - name: Build
         run: go build -o app ./src
+
+      - name: Unit tests
+        run: go test
+
+      - name: Docker image
+        run: docker build -t "$IMAGE"
+
+      - name: Docker run
+        run: docker run "$IMAGE"
