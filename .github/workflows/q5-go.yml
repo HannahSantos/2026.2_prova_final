@@ -1,4 +1,11 @@
 name: Go
+on:
+  push:
+    branches : [ 'feature/**' ]
+    paths:
+      - 'go/src/**'
+      - 'go/Dockerfile'
+      - 'go/go.mod'
 
 jobs:
   build:
@@ -15,3 +22,6 @@ jobs:
 
       - name: Build
         run: go build -o app ./src
+
+      - name: Testes unitários
+        run: go test
